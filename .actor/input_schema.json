@@ -1,0 +1,57 @@
+{
+    "title": "Threads Scraper Input",
+    "description": "Configure the Threads scraper to extract posts and profiles from threads.net",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "usernames": {
+            "title": "Usernames",
+            "type": "array",
+            "description": "List of Threads usernames to scrape (without the @ symbol). Example: [\"zuck\", \"instagram\"]",
+            "editor": "stringList",
+            "prefill": ["zuck"]
+        },
+        "threadUrls": {
+            "title": "Thread URLs",
+            "type": "array",
+            "description": "Direct URLs to specific Threads posts to scrape. Example: [\"https://www.threads.net/@zuck/post/ABC123\"]",
+            "editor": "stringList"
+        },
+        "searchQuery": {
+            "title": "Search Query",
+            "type": "string",
+            "description": "Search for posts containing this text. Note: Threads search requires rendering the search page.",
+            "editor": "textfield"
+        },
+        "maxPosts": {
+            "title": "Max Posts Per User",
+            "type": "integer",
+            "description": "Maximum number of posts to scrape per username.",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "includeReplies": {
+            "title": "Include Replies",
+            "type": "boolean",
+            "description": "Include reply posts in results.",
+            "default": false
+        },
+        "includeReposts": {
+            "title": "Include Reposts",
+            "type": "boolean",
+            "description": "Include reposted content in results.",
+            "default": false
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Select proxies to use for scraping.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"]
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "name": "threads-scraper",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "Scrape Threads by Meta posts, profiles, and engagement data without login.",
+    "main": "src/main.js",
+    "dependencies": {
+        "apify": "^3.2.6",
+        "crawlee": "^3.12.1",
+        "puppeteer": "^23.11.1"
+    },
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "author": "george.the.developer"
+}

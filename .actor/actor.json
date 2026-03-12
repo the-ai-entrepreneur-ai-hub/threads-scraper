@@ -1,0 +1,12 @@
+{
+    "actorSpecification": 1,
+    "name": "threads-scraper",
+    "title": "Threads Scraper - Posts & Profiles by Meta, No Login",
+    "description": "Scrape Threads by Meta posts, profiles, and engagement data without login. Extract text, likes, replies, media, and follower counts from any public profile.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "readme": "../README.md",
+    "dockerfile": "./Dockerfile",
+    "categories": ["SOCIAL_MEDIA", "AUTOMATION"]
+}

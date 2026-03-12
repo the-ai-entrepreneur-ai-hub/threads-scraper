@@ -1,18 +1,103 @@
-# Threads Scraper - Posts & Profiles by Meta, No Login
+# Threads Scraper - Scrape Threads by Meta Posts & Profiles (No Login Required)
 
-Scrape public Threads (threads.net) profiles and posts without any login or API key. Extract post text, engagement metrics, media, follower counts, and more from any public profile on Meta's Threads platform.
+Scrape public [Threads by Meta](https://www.threads.net) profiles and posts without any login, cookies, or API key. This **Instagram Threads scraper** extracts post text, engagement data (likes, replies, reposts), media URLs, follower counts, and more from any public profile on Meta's Threads platform. Use it for **Threads monitoring**, **Threads analytics**, brand tracking, influencer research, and competitive intelligence.
 
-## What does Threads Scraper do?
+[![Threads Scraper on Apify](https://img.shields.io/badge/Apify-Threads%20Scraper-blue)](https://apify.com/george.the.developer/threads-scraper)
 
-This actor extracts data from [Threads by Meta](https://www.threads.net) without requiring any login credentials, cookies, or API keys. It works by visiting public profile pages and intercepting the GraphQL API responses that Threads uses internally.
+## Features
 
-**Use cases:**
+- **No login required** - Scrape Threads data without any account, cookies, or Meta Threads API key
+- **Threads profile scraper** - Extract display name, bio, follower/following counts, verified status, profile picture, and link in bio
+- **Threads post scraper** - Get full post text, timestamps, media URLs (images, videos, carousels), hashtags, and @mentions
+- **Threads engagement data** - Capture like counts, reply counts, and repost counts for every post
+- **Search functionality** - Search for posts by keyword across all of Threads
+- **Single post extraction** - Scrape any individual Threads post by URL
+- **Threads monitoring** - Schedule recurring runs to track brand mentions and competitor activity
+- **Threads analytics** - Export structured data for engagement rate analysis and content research
+- **GraphQL interception** - Captures Threads' internal API responses for accurate, structured data
+- **DOM fallback** - Automatically falls back to DOM extraction when API interception is unavailable
+- **Handles pagination** - Infinite scroll support to load hundreds of posts per profile
+- **Anti-detection** - Residential proxies and randomized delays to avoid rate limiting
+
+## How the Threads Scraper Works
+
+This **Threads crawler** uses a dual-extraction strategy: it first attempts to intercept Threads' internal GraphQL API responses via Chrome DevTools Protocol, then falls back to DOM parsing if needed. No Meta Threads API access or authentication is required.
+
+```mermaid
+flowchart TD
+    A[User Input: usernames, URLs, or search query] --> B[Puppeteer launches headless browser]
+    B --> C[Navigate to Threads profile/post/search page]
+    C --> D{Page loads with React hydration}
+    D --> E[CDP Network Listener intercepts GraphQL API responses]
+    D --> F[Auto-scroll triggers infinite scroll pagination]
+    F --> E
+    E --> G{GraphQL data captured?}
+    G -->|Yes| H[Parse structured post & profile data from API response]
+    G -->|No| I[DOM Fallback: extract data from rendered HTML]
+    H --> J[Normalize & format output]
+    I --> J
+    J --> K[Filter: exclude replies/reposts if configured]
+    K --> L[Push to Apify Dataset]
+    L --> M[Output: JSON with posts, profiles, engagement metrics]
+```
+
+## Scraping Architecture
+
+The Threads data extraction pipeline uses network-level interception combined with browser rendering to reliably scrape Threads without login credentials.
+
+```mermaid
+flowchart LR
+    subgraph Input
+        U[Usernames]
+        T[Thread URLs]
+        S[Search Query]
+    end
+
+    subgraph Browser["Puppeteer Browser Engine"]
+        direction TB
+        CDP[Chrome DevTools Protocol]
+        NI[Network Interceptor]
+        CDP --> NI
+        NI -->|Captures| GQL[GraphQL / Barcelona API responses]
+        RENDER[Page Renderer]
+        RENDER -->|If no API data| DOM[DOM Extractor]
+    end
+
+    subgraph Processing
+        direction TB
+        PROFILE[Profile Parser\nname, bio, followers, verified]
+        POSTS[Post Parser\ntext, media, timestamps]
+        ENGAGE[Engagement Parser\nlikes, replies, reposts]
+    end
+
+    subgraph Output
+        DS[Apify Dataset]
+        API[REST API]
+        SHEETS[Google Sheets]
+        WEBHOOK[Webhooks]
+    end
+
+    U --> Browser
+    T --> Browser
+    S --> Browser
+    GQL --> Processing
+    DOM --> Processing
+    Processing --> DS
+    DS --> API
+    DS --> SHEETS
+    DS --> WEBHOOK
+```
+
+## Use Cases
+
 - **Social media monitoring** - Track what's being said about your brand on Threads
-- **Influencer analysis** - Evaluate influencer reach, engagement rates, and content quality
-- **Competitive intelligence** - Monitor competitor activity and messaging on Threads
+- **Influencer analysis** - Evaluate influencer reach, engagement rates, and content quality on Threads
+- **Competitive intelligence** - Monitor competitor activity and messaging on Meta Threads
 - **Content research** - Find trending topics, hashtags, and content formats
-- **Brand tracking** - Monitor brand mentions across Threads profiles
+- **Brand tracking** - Monitor brand mentions across multiple Threads profiles
 - **Market research** - Understand audience sentiment and engagement patterns
+- **Threads analytics dashboard** - Feed scraped data into BI tools for visualization
+- **Lead generation** - Discover active accounts in your niche on Threads by Meta
 
 ## Input
 
@@ -26,7 +111,7 @@ This actor extracts data from [Threads by Meta](https://www.threads.net) without
 | `includeReposts` | Boolean | `false` | Include reposted content in results |
 | `proxyConfiguration` | Object | Apify Residential | Proxy settings |
 
-### Input example
+### Input Example - Scrape Threads Profiles
 
 ```json
 {
@@ -37,7 +122,7 @@ This actor extracts data from [Threads by Meta](https://www.threads.net) without
 }
 ```
 
-### Search example
+### Input Example - Search Threads Posts
 
 ```json
 {
@@ -46,7 +131,7 @@ This actor extracts data from [Threads by Meta](https://www.threads.net) without
 }
 ```
 
-### Single post example
+### Input Example - Scrape a Single Threads Post
 
 ```json
 {
@@ -56,9 +141,9 @@ This actor extracts data from [Threads by Meta](https://www.threads.net) without
 
 ## Output
 
-The actor outputs two types of records to the default dataset:
+The Threads scraper outputs two types of records to the default dataset:
 
-### Profile data
+### Profile Data
 
 ```json
 {
@@ -76,7 +161,7 @@ The actor outputs two types of records to the default dataset:
 }
 ```
 
-### Post data
+### Post Data
 
 ```json
 {
@@ -99,7 +184,7 @@ The actor outputs two types of records to the default dataset:
 }
 ```
 
-## Output fields
+## Output Fields Reference
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -127,39 +212,92 @@ The actor outputs two types of records to the default dataset:
 | `isRepost` | Boolean | Whether this post is a repost |
 | `scrapedAt` | String | ISO 8601 timestamp of when the data was scraped |
 
-## How it works
+## How It Works - Step by Step
 
-1. **Page rendering** - Uses Puppeteer to render Threads pages (React app requires JavaScript)
-2. **GraphQL interception** - Captures Threads' internal API responses via Chrome DevTools Protocol for reliable structured data
-3. **DOM fallback** - Falls back to DOM extraction if API interception doesn't capture data
+1. **Page rendering** - Uses Puppeteer to render Threads pages (the React app requires JavaScript execution)
+2. **GraphQL interception** - Captures Threads' internal Barcelona/GraphQL API responses via Chrome DevTools Protocol for reliable, structured data
+3. **DOM fallback** - Falls back to DOM extraction if API interception doesn't capture sufficient data
 4. **Pagination** - Automatically scrolls to load more posts via infinite scroll
-5. **Rate limiting** - Random delays (3-6 seconds) between requests to avoid detection
+5. **Rate limiting** - Randomized delays (3-6 seconds) between requests to avoid detection and respect Threads' servers
 
 ## Pricing
 
-This actor uses pay-per-event pricing:
+This Threads scraper uses pay-per-event pricing:
+
 - **$0.004 per post scraped** (profile data is included free with each username)
 - No charge for failed or skipped requests
-
-## Limitations
-
-- **Public profiles only** - Private profiles are detected and skipped with a warning
-- **No login required** - This means the actor can only access publicly available data
-- **Rate limits** - Threads may temporarily block requests if too many are made. The actor uses residential proxies and random delays to minimize this
-- **Search** - Threads search functionality may have limited results compared to profile scraping
+- Try it free on the [Apify platform](https://apify.com/george.the.developer/threads-scraper)
 
 ## Integrations
 
-This actor can be integrated with:
-- **Google Sheets** - Export results directly to a spreadsheet
-- **Slack/Discord** - Set up notifications for new posts
-- **Zapier/Make** - Connect to 1000+ apps
-- **API** - Access results programmatically via the Apify API
-- **Webhooks** - Get notified when a run completes
+Connect this Threads data extraction tool with your existing workflow:
 
-## Tips for best results
+- **Google Sheets** - Export Threads posts and profiles directly to a spreadsheet
+- **Slack / Discord** - Set up notifications for new Threads posts from monitored profiles
+- **Zapier / Make** - Connect to 1000+ apps for automated Threads monitoring workflows
+- **REST API** - Access results programmatically via the Apify API
+- **Webhooks** - Get notified when a scraping run completes
+- **Python / Node.js** - Use the Apify client libraries to integrate Threads data into your application
+
+## Limitations
+
+- **Public profiles only** - Private Threads profiles are detected and skipped with a warning
+- **No login required** - This means the scraper can only access publicly available Threads data
+- **Rate limits** - Threads may temporarily block requests if too many are made; the actor uses residential proxies and randomized delays to minimize this
+- **Search** - Threads search functionality may return limited results compared to direct profile scraping
+
+## Tips for Best Results
 
 1. **Start small** - Test with a single username and 10-20 posts before scaling up
 2. **Use residential proxies** - The default configuration uses Apify residential proxies for best reliability
-3. **Respect rate limits** - Avoid scraping the same profile too frequently
+3. **Respect rate limits** - Avoid scraping the same Threads profile too frequently
 4. **Filter by type** - Use `includeReplies` and `includeReposts` to get exactly the data you need
+5. **Schedule runs** - Set up recurring runs for ongoing Threads monitoring and analytics
+6. **Export to Sheets** - Use the Google Sheets integration for quick Threads engagement data analysis
+
+## FAQ
+
+### Is a Threads account or Meta Threads API key required?
+
+No. This Threads scraper works without any login, cookies, or API key. It only accesses publicly available data on threads.net.
+
+### Can I scrape private Threads profiles?
+
+No. The scraper only extracts data from public Threads profiles. Private profiles are automatically detected and skipped.
+
+### How much does it cost to scrape Threads?
+
+The Threads scraper charges $0.004 per post scraped. Profile data is included free. There is no charge for failed requests. For example, scraping 1,000 posts costs $4.00.
+
+### Can I use this for Threads monitoring and analytics?
+
+Yes. Schedule recurring runs on Apify to continuously monitor Threads profiles and track engagement data over time. Export results to Google Sheets or your analytics platform via the API.
+
+### How does the scraper handle Threads' anti-bot measures?
+
+The scraper uses residential proxies, randomized delays between requests, and realistic browser fingerprints. It renders pages with Puppeteer (a real Chromium browser) and intercepts data at the network level, making it difficult to distinguish from normal browsing.
+
+### What is the difference between GraphQL interception and DOM fallback?
+
+GraphQL interception captures the raw API responses that Threads sends to the browser, providing the most accurate and complete data (exact like counts, timestamps, media URLs). DOM fallback parses the rendered HTML directly, which works when API interception is unavailable but may yield less precise engagement counts.
+
+### Can I scrape Threads search results?
+
+Yes. Use the `searchQuery` input field to search for posts containing specific keywords across all of Threads. Results include the same post data fields as profile scraping.
+
+### How many Threads posts can I scrape at once?
+
+You can scrape up to 1,000 posts per profile in a single run. For large-scale Threads data extraction, run the scraper across multiple profiles.
+
+### Does this work as a Meta Threads API alternative?
+
+Yes. Since Meta does not offer a public Threads API for data extraction, this scraper serves as a reliable alternative for accessing Threads post data, profile information, and engagement metrics programmatically.
+
+## Related Tools
+
+If you need scrapers for other platforms, check out these tools by the same developer:
+
+- **[Google Scholar Scraper](https://apify.com/george.the.developer/google-scholar-scraper)** - Scrape academic papers, citations, and author profiles from Google Scholar
+- **[Telegram Channel Scraper](https://apify.com/george.the.developer/telegram-channel-scraper)** - Extract messages, media, and metadata from public Telegram channels
+
+Browse all scrapers by [george.the.developer on Apify](https://apify.com/george.the.developer).

@@ -2,7 +2,7 @@
 
 Scrape public [Threads by Meta](https://www.threads.net) profiles and posts without any login, cookies, or API key. This **Instagram Threads scraper** extracts post text, engagement data (likes, replies, reposts), media URLs, follower counts, and more from any public profile on Meta's Threads platform. Use it for **Threads monitoring**, **Threads analytics**, brand tracking, influencer research, and competitive intelligence.
 
-[![Threads Scraper on Apify](https://img.shields.io/badge/Apify-Threads%20Scraper-blue)](https://apify.com/george.the.developer/threads-scraper)
+[![Threads Scraper on Apify](https://img.shields.io/badge/Apify-Threads%20Scraper-blue)](https://apify.com/george.the.developer/threads-scraper?fpr=bbquoh)
 
 ## Features
 
@@ -226,7 +226,7 @@ This Threads scraper uses pay-per-event pricing:
 
 - **$0.004 per post scraped** (profile data is included free with each username)
 - No charge for failed or skipped requests
-- Try it free on the [Apify platform](https://apify.com/george.the.developer/threads-scraper)
+- Try it free on the [Apify platform](https://apify.com/george.the.developer/threads-scraper?fpr=bbquoh)
 
 ## Integrations
 
@@ -297,7 +297,7 @@ Yes. Since Meta does not offer a public Threads API for data extraction, this sc
 
 If you need scrapers for other platforms, check out these tools by the same developer:
 
-- **[Google Scholar Scraper](https://apify.com/george.the.developer/google-scholar-scraper)** - Scrape academic papers, citations, and author profiles from Google Scholar
-- **[Telegram Channel Scraper](https://apify.com/george.the.developer/telegram-channel-scraper)** - Extract messages, media, and metadata from public Telegram channels
+- **[Google Scholar Scraper](https://apify.com/george.the.developer/google-scholar-scraper?fpr=bbquoh)** - Scrape academic papers, citations, and author profiles from Google Scholar
+- **[Telegram Channel Scraper](https://apify.com/george.the.developer/telegram-channel-scraper?fpr=bbquoh)** - Extract messages, media, and metadata from public Telegram channels
 
-Browse all scrapers by [george.the.developer on Apify](https://apify.com/george.the.developer).
+Browse all scrapers by [george.the.developer on Apify](https://apify.com/george.the.developer?fpr=bbquoh).
